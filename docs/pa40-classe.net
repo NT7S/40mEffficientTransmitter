@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/workspace/40mEffficientTransmitter/PCB/pa40-classe.kicad_sch")
-		(date "2026-11-19T12:00:51")
+		(date "2026-11-28T08:20:04")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -2170,7 +2170,7 @@
 		)
 		(comp
 			(ref "L2")
-			(value "2.18u T80-6 22t #16")
+			(value "2.12u T80-6 21t #16")
 			(footprint "pa40:L_Toroid_T80_Flat_P10.16mm_Drill1.6mm")
 			(fields
 				(field
@@ -2230,7 +2230,7 @@
 		)
 		(comp
 			(ref "L3")
-			(value "0.76u T80-6 13t")
+			(value "0.76u T80-6 12t (trim)")
 			(footprint "pa40:L_Toroid_T80_Flat_P10.16mm_Drill1.6mm")
 			(fields
 				(field

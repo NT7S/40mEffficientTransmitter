@@ -284,7 +284,7 @@ C1 shunt (eq.~8) & \SI{338.7}{\pico\farad} total incl.\ $C_{oss}$, about \SI{285
 C2 series (eq.~9) & \SI{424.5}{\pico\farad} & 390 + \SI{33}{\pico\farad} = \SI{423}{\pico\farad}, \SI{200}{\volt} C0G \\
 L2 (eq.~10) & \SI{1.616}{\micro\henry} & -- \\
 L-match \SI{13.87}{\ohm} to \SI{50}{\ohm} & $Q=1.61$: \SI{0.507}{\micro\henry} series, \SI{731}{\pico\farad} shunt & C3 = 680 + \SI{51}{\pico\farad} = \SI{731}{\pico\farad} \\
-L2 incl.\ match series arm & \SI{2.122}{\micro\henry} & T-80-6, 22\,t \#16: \SI{2.18}{\micro\henry} \\
+L2 incl.\ match series arm & \SI{2.122}{\micro\henry} & T-80-6, 21\,t \#16 as wound 2026-11-27: \SI{2.122}{\micro\henry} (trim; nom.\ $A_L$ was 22\,t, \SI{2.18}{\micro\henry}) \\
 L1 DC feed & $\geq$\SI{46.3}{\micro\henry} ($X_{L1}\geq 30X_{C1}$) & FT-50-61, 26\,t \#24, about \SI{47}{\micro\henry} \\
 DC current & \SI{434}{\milli\ampere} & -- \\
 Peak drain voltage & \SI{42.7}{\volt} ($3.56V_{DD}$, eq.~3) & EPC2036 rated \SI{100}{\volt} \\
@@ -297,7 +297,7 @@ Peak drain current & about \SI{1.24}{\ampere} ($2.86\,I_{dc}$, ideal analysis) &
 C2 sees about \SI{58}{\volt} peak (\SI{12}{\volt} DC plus about \SI{46}{\volt} RF)\est, so it uses \SI{200}{\volt} C0G parts; C1, C3 and the filter capacitors are \SI{100}{\volt} C0G \cite{projkicad}. Odd values are made from standard-value pairs (Table~\ref{tab:bom}).
 
 \paragraph{C1 trim to about 260 pF.}\label{sec:c1trim}
-Table~\ref{tab:c1sweep} sweeps C1 and L2 in ngspice without the filter. With L2 as wound (\SI{2.18}{\micro\henry}) the stage makes \SI{4.06}{\watt}, not 5\,W: each extra \SI{58}{\nano\henry} (\SI{2.6}{\ohm} at \SI{7.03}{\mega\hertz}) costs about \SI{0.8}{\watt} because the tank's excess reactance sets the output. At the design value of \SI{2.122}{\micro\henry} with C1 = \SI{260}{\pico\farad} the result is \SI{5.03}{\watt}, \SI{433}{\milli\ampere} and \SI{43.1}{\volt} peak, close to the hand calculation \cite{projsim,projnotes}. Turn-on voltage is lowest near \SI{260}{\pico\farad}, which matches $338.7-78\approx\SI{261}{\pico\farad}$. The build therefore trims L2 toward \SI{2.122}{\micro\henry} and C1 toward \SI{260}{\pico\farad} on the bench (Section~\ref{sec:trim}).
+Table~\ref{tab:c1sweep} sweeps C1 and L2 in ngspice without the filter. With L2 at the untrimmed nominal-$A_L$ value (\SI{2.18}{\micro\henry}, 22\,t) the stage makes \SI{4.06}{\watt}, not 5\,W: each extra \SI{58}{\nano\henry} (\SI{2.6}{\ohm} at \SI{7.03}{\mega\hertz}) costs about \SI{0.8}{\watt} because the tank's excess reactance sets the output. At the design value of \SI{2.122}{\micro\henry} with C1 = \SI{260}{\pico\farad} the result is \SI{5.03}{\watt}, \SI{433}{\milli\ampere} and \SI{43.1}{\volt} peak, close to the hand calculation \cite{projsim,projnotes}. Turn-on voltage is lowest near \SI{260}{\pico\farad}, which matches $338.7-78\approx\SI{261}{\pico\farad}$. Jason wound L2 at 21\,t on 2026-11-27 and hit the \SI{2.122}{\micro\henry} target (one fewer than nominal $A_L$; 21\,t of \#16 fits a T-80 but is tight). Trim L2 to the measured inductance and C1 toward \SI{260}{\pico\farad} on the bench (Section~\ref{sec:trim}).
 
 \begin{table}[h]
 \centering\small
@@ -406,7 +406,7 @@ Filter & Atten.\ $2f/3f/4f$ & Dissipated & PA + filter simulation (C1 285, L2 2.
 \end{tabularx}
 \end{table}
 
-The normalized elements ($C_1=C_3=0.6354$, $C_2=0.4095$, $L_2=0.7335$) denormalized at $f_c=\SI{7.706}{\mega\hertz}$ put the zero on \SI{14.06}{\mega\hertz}: shunt \SI{262}{\pico\farad}, series \SI{757}{\nano\henry} in parallel with \SI{169}{\pico\farad}, shunt \SI{262}{\pico\farad} \cite{projnotes,zverev1967}. The build uses \SI{270}{\pico\farad} (C16, C19), 13\,t on T-80-6 (L3, \SI{0.7605}{\micro\henry} at $A_L=45$\,\si{\micro\henry} per 100 turns) and $150+\SI{18}{\pico\farad}=\SI{168}{\pico\farad}$ (C17+C18) \cite{projkicad}. Calculated performance: \SI{0.66}{\percent} dissipated (about \SI{33}{\milli\watt} at 5\,W), \SI{0.04}{\decibel} loss at \SI{7.3}{\mega\hertz}, \SI{39.6}{\decibel} return loss, \SI{50.2}{\decibel} at $2f$, and 14.5--\SI{20.9}{\decibel} from $3f$ to $10f$\est{} \cite{projnotes}. The cost of the choice is modest attenuation above $3f$, so layout coupling around the filter would show there first. The trap must be tuned onto \SI{14.06}{\mega\hertz} (Section~\ref{sec:trim}).
+The normalized elements ($C_1=C_3=0.6354$, $C_2=0.4095$, $L_2=0.7335$) denormalized at $f_c=\SI{7.706}{\mega\hertz}$ put the zero on \SI{14.06}{\mega\hertz}: shunt \SI{262}{\pico\farad}, series \SI{757}{\nano\henry} in parallel with \SI{169}{\pico\farad}, shunt \SI{262}{\pico\farad} \cite{projnotes,zverev1967}. The build uses \SI{270}{\pico\farad} (C16, C19), 12\,t on T-80-6 as wound 2026-11-27 (L3, about \SI{0.76}{\micro\henry}; nominal $A_L=45$\,\si{\micro\henry} per 100 turns gave 13\,t, \SI{0.7605}{\micro\henry}) and $150+\SI{18}{\pico\farad}=\SI{168}{\pico\farad}$ (C17+C18) \cite{projkicad}. Calculated performance: \SI{0.66}{\percent} dissipated (about \SI{33}{\milli\watt} at 5\,W), \SI{0.04}{\decibel} loss at \SI{7.3}{\mega\hertz}, \SI{39.6}{\decibel} return loss, \SI{50.2}{\decibel} at $2f$, and 14.5--\SI{20.9}{\decibel} from $3f$ to $10f$\est{} \cite{projnotes}. The cost of the choice is modest attenuation above $3f$, so layout coupling around the filter would show there first. The trap must be tuned onto \SI{14.06}{\mega\hertz} (Section~\ref{sec:trim}).
 
 \subsection{Pierce oscillator and trim}\label{sec:osc}
 
@@ -724,11 +724,11 @@ Each table lists the calculated (\est) or simulated (\simv) value with its sourc
 \mrow{L1 turns, core, wire}{26\,t, FT-50-61, \#24}{--}
 \mrow{L1 inductance}{about 47 ($A_L$ 69\,nH/t$^2$ $\pm$25\,\%); target $\geq$46.3}{\si{\micro\henry}}
 \mrow{L1 impedance / $R_p$ at 7.03\,MHz}{2.08\,k / 277\,k\est}{\si{\ohm}}
-\mrow{L2 turns, core, wire}{22\,t (as wound), T-80-6, \#16}{--}
-\mrow{L2 inductance}{2.18 as wound; target 2.122}{\si{\micro\henry}}
+\mrow{L2 turns, core, wire}{21\,t as wound 2026-11-27 (nom.\ $A_L$ 22\,t), T-80-6, \#16}{--}
+\mrow{L2 inductance}{2.122 as wound 2026-11-27; target 2.122 (nom.\ $A_L$ gave 2.18)}{\si{\micro\henry}}
 \mrow{L2 unloaded Q}{about 330\est}{--}
-\mrow{L3 turns, core}{13\,t, T-80-6 (wire gauge open)}{--}
-\mrow{L3 inductance}{0.7605 ($A_L$ 45\,\si{\micro\henry}/100\,t)}{\si{\micro\henry}}
+\mrow{L3 turns, core}{12\,t as wound 2026-11-27 (nom.\ $A_L$ 13\,t), T-80-6 (wire gauge open)}{--}
+\mrow{L3 inductance}{0.76 as wound 2026-11-27 (nom.\ $A_L$ 45\,\si{\micro\henry}/100\,t gave 0.7605 at 13\,t)}{\si{\micro\henry}}
 \mrow{L3 unloaded Q}{about 320\est}{--}
 \mrow{L2 core temperature rise, 10 min key down}{about 7\est}{\si{\celsius}}
 \end{meastable}
@@ -827,8 +827,8 @@ From EPC's hand-assembly note \cite{epchow2} and AN009 \cite{epcan009}:
 \subsection{Toroid winding and trimming}\label{sec:trim}
 \begin{enumerate}[nosep]
 \item \textbf{L1:} 26 turns of \#24 on an FT-50-61. Measure: about \SI{47}{\micro\henry} expected, at least \SI{46.3}{\micro\henry} needed; $A_L$ is $\pm$25\,\%. Add turns if it is low \cite{projnotes,fairrite61}.
-\item \textbf{L2:} 22 turns of \#16 on a T-80-6 gives about \SI{2.18}{\micro\henry}. Spread or compress turns toward the trimmed target of \SI{2.122}{\micro\henry} (about 21.7 turns' worth), or tune it on the bench for \SI{5}{\watt} (Table~\ref{tab:c1sweep}) \cite{projsim}.
-\item \textbf{L3 and trap:} 13 turns on a T-80-6, about \SI{0.76}{\micro\henry}, fitted in parallel with C17 + C18 (\SI{168}{\pico\farad}). On a NanoVNA, tune the notch to \SI{14.06}{\mega\hertz} by spreading the turns. With L off by 10\,\%, $2f$ was only \SI{-54}{} to \SI{-63}{dBc} \cite{projnotes,projsim}.
+\item \textbf{L2:} 21 turns of \#16 on a T-80-6, as wound 2026-11-27, hits the \SI{2.122}{\micro\henry} target (one fewer than nominal $A_L$, which gave about \SI{2.18}{\micro\henry} at 22\,t). 21 turns of \#16 fits a T-80 but is tight. Trim to the measured \SI{2.122}{\micro\henry} by spreading or compressing turns, or tune it on the bench for \SI{5}{\watt} (Table~\ref{tab:c1sweep}) \cite{projsim}.
+\item \textbf{L3 and trap:} 12 turns on a T-80-6, as wound 2026-11-27, hits about \SI{0.76}{\micro\henry} (one fewer than nominal $A_L$, which was 13\,t). Fitted in parallel with C17 + C18 (\SI{168}{\pico\farad}). Trim to measured inductance; on a NanoVNA, tune the notch to \SI{14.06}{\mega\hertz} by spreading the turns. With L off by 10\,\%, $2f$ was only \SI{-54}{} to \SI{-63}{dBc} \cite{projnotes,projsim}.
 \item \textbf{C1:} start at \SI{285}{\pico\farad} (270 + 15). With a scope on the drain at reduced rail, adjust toward zero-voltage turn-on; simulation puts the optimum near \SI{260}{\pico\farad} \cite{projsim}.
 \item \textbf{C9:} set the oscillator to \SI{7.030}{\mega\hertz} with a frequency counter. The simulated range with the placeholder crystal and TZC3 trimmer is about \SI{1.03}{\kilo\hertz}. The real range depends on Y1 and the JZ300 \cite{projsim,knowlesJ}.
 \end{enumerate}
