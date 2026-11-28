@@ -220,7 +220,7 @@ sym('Device:C_Small','C2','424.5p C0G',(109.22,yt),rot=90,refat=(109.22,80.01),v
 a,b=sorted([P[('C2','1')],P[('C2','2')]])
 W((x1,yt),a)
 # rev 7 layout: L2 mirrored (pin 2 = C2 end) to shorten the C2-L2 run on the PCB
-sym('Device:L_Small','L2','2.18u T80-6 22t #16',(127.0,yt),rot=90,mir='y',refat=(127.0,80.01),valat=(127.0,82.55),just=None)
+sym('Device:L_Small','L2','2.12u T80-6 21t #16',(127.0,yt),rot=90,mir='y',refat=(127.0,80.01),valat=(127.0,82.55),just=None)
 c,d=sorted([P[('L2','1')],P[('L2','2')]])
 W(b,c)
 xo=142.24
@@ -236,7 +236,7 @@ sym('Connector:TestPoint','TP11','GND',(C3g[0]-2.54,C3g[1]),rot=90,refat=(C3g[0]
 xa=157.48
 sym('Device:C_Small','C16','270p C0G',(xa,yt+2.54))
 xt=172.72
-sym('Device:L_Small','L3','0.76u T80-6 13t',(xt,yt),rot=90,refat=(xt,yt-21.59),valat=(xt,yt-19.05),just=None)
+sym('Device:L_Small','L3','0.76u T80-6 12t (trim)',(xt,yt),rot=90,refat=(xt,yt-21.59),valat=(xt,yt-19.05),just=None)
 la,lb=sorted([P[('L3','1')],P[('L3','2')]])
 W((xo,yt),(xa,yt),la); W(P[('C16','1')],(xa,yt)); J((xa,yt)); pwr('GND','GND',P[('C16','2')])
 yc1=yt-7.62; yc2=yt-15.24
@@ -390,7 +390,8 @@ notes=[
 "1. C1: 338.7 pF total shunt incl. EPC2036 Coss -> about 285 pF",
 "   external (page). Sim: about 260 pF gives ZVS. Trim on the bench.",
 "2. C2 424.5 pF (eq. 9). L2 = 1.616 + 0.507 uH L-match = 2.122 uH;",
-"   wound 2.18 uH, T-80-6 22 t #16. C3 731 pF = L-match at 50 ohm.",
+"   T-80-6 21 t #16 as wound 2026-11-27 (nom. A_L 22 t; 21 t is tight).",
+"   Trim to measured 2.122 uH (spread/compress). C3 731 pF L-match.",
 "3. RF caps C0G/NP0 1206: C1, C3, C16-C19 100 V; C2 200 V (est.",
 "   58 V pk = 12 V DC + 46 V RF). C1-C3 are E12 pairs (BOM CSV).",
 "4. L1 FT-50-61 (Fair-Rite 5961000301) 26 t #24, about 47 uH.",
@@ -399,7 +400,8 @@ notes=[
 "6. U1 SN74LVC1G17 at 5 V, input biased about 2.4 V (R10/R11). XO",
 "   swing 0.7-4.0 V (sim) clears VT+ 3.33 V max, VT- 1.51 V min.",
 "7. LPF: Zverev CC 03 (rho 10 %, theta 38 deg), trap at 14.06 MHz.",
-"   L3 13 t T-80-6 (about 0.76 uH): tune the trap by spreading L3.",
+"   L3 12 t T-80-6 as wound 2026-11-27 to 0.76 uH (nom. A_L 13 t).",
+"   Trim to measured L; tune the trap to 14.06 MHz by spreading L3.",
 "8. XO: Q4 MMBT3904 (2N3904 die in SOT-23), 0.79 mA (sim). Y1",
 "   IQD LFXTAL011525Bulk (HC-49/U THT, CL 30 pF) or any SMD HC-49/US",
 "   on the combo footprint. C9 Voltronics JZ300 (5.5-30 pF) || C20",

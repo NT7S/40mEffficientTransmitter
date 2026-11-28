@@ -362,7 +362,7 @@
 				)
 			)
 		)
-		(property "Value" "2.18u T80-6 22t #16"
+		(property "Value" "2.12u T80-6 21t #16"
 			(at 0 15.55 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -7315,7 +7315,7 @@
 				)
 			)
 		)
-		(property "Value" "0.76u T80-6 13t"
+		(property "Value" "0.76u T80-6 12t (trim)"
 			(at 0 15.549999 45)
 			(layer "F.Fab")
 			(hide yes)
