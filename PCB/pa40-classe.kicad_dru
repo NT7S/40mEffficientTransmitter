@@ -4,5 +4,5 @@
 # JLCPCB standard 2-layer capability is 0.127 mm (5 mil) trace/space, so 0.15 mm is inside it.
 (rule "Q1 EPC2036 fine pitch"
   (condition "A.memberOfFootprint('Q1') || B.memberOfFootprint('Q1')")
-  (constraint clearance (min 0.15)))
+  (constraint clearance (min 0.15mm)))
 
